@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Urban Style</title>
+
+    <meta name="description"
+    content="Urban Style - Tienda de ropa streetwear urbana">
+
+    <!-- FUENTES -->
+
+    <link href="https://fonts.googleapis.com/css?family=Pacifico&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- ICONOS -->
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+
+            font-family:'Poppins', sans-serif;
+
+            background:
+            linear-gradient(rgba(0,0,0,0.75),
+            rgba(0,0,0,0.85)),
+            url('fondo urbano.avif');
+
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+
+            color:white;
+        }
+
+        /* ===== BARRA SUPERIOR ===== */
+
+        .top-bar{
+
+            background:#00BFFF;
+
+            text-align:center;
+
+            padding:10px;
+
+            font-size:15px;
+
+            font-weight:bold;
+
+            letter-spacing:2px;
+        }
+
+        /* ===== BANNER ===== */
+
+        .banner{
+
+            position:relative;
+
+            width:100%;
+
+            height:50vh;
+
+            overflow:hidden;
+        }
+
+        .banner video{
+
+            position:absolute;
+
+            top:0;
+            left:0;
+
+            width:100%;
+            height:100%;
+
+            object-fit:cover;
+        }
+
+        .banner::after{
+
+            content:"";
+
+            position:absolute;
+
+            top:0;
+            left:0;
+
+            width:100%;
+            height:100%;
+
+            background:rgba(0,0,0,0.45);
+        }
+
+        .contenido-banner{
+
+            position:absolute;
+
+            top:50%;
+            left:50%;
+
+            transform:translate(-50%,-50%);
+
+            text-align:center;
+
+            z-index:2;
+
+            animation:entrada 2s ease;
+        }
+
+        @keyframes entrada{
+
+            from{
+                opacity:0;
+                transform:translate(-50%,-40%);
+            }
+
+            to{
+                opacity:1;
+                transform:translate(-50%,-50%);
+            }
+
+        }
+
+        .contenido-banner h1{
+
+            font-size:70px;
+
+            font-family:'Pacifico', cursive;
+
+            text-shadow:0px 0px 20px black;
+        }
+
+        .contenido-banner p{
+
+            margin-top:10px;
+
+            font-size:20px;
+
+            letter-spacing:5px;
+
+            text-shadow:0px 0px 10px black;
+        }
+
+        .btn-banner{
+
+            display:inline-block;
+
+            margin-top:25px;
+
+            padding:15px 30px;
+
+            border-radius:15px;
+
+            text-decoration:none;
+
+            color:white;
+
+            font-weight:bold;
+
+            background:
+            linear-gradient(45deg,#00BFFF,#0066ff);
+
+            transition:0.4s;
+        }
+
+        .btn-banner:hover{
+
+            transform:scale(1.08);
+
+            box-shadow:0px 0px 20px #00BFFF;
+        }
+
+        /* ===== HEADER ===== */
+
+        header{
+
+            position:sticky;
+
+            top:0;
+
+            z-index:999;
+
+            background:#ffffff;
+
+            box-shadow:0px 3px 15px black;
+        }
+
+        #logo{
+
+            text-align:center;
+
+            padding:15px;
+        }
+
+        #logo h1{
+
+            color:black;
+
+            font-size:50px;
+
+            font-family:'Pacifico', cursive;
+        }
+
+        /* ===== MENÚ ===== */
+
+        nav{
+
+            background:#111;
+        }
+
+        nav ul{
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            gap:20px;
+
+            list-style:none;
+
+            height:70px;
+        }
+
+        nav ul li a{
+
+            color:white;
+
+            text-decoration:none;
+
+            font-size:18px;
+
+            font-weight:600;
+
+            padding:14px 22px;
+
+            border-radius:10px;
+
+            transition:0.4s;
+        }
+
+        nav ul li a:hover{
+
+            background:#00BFFF;
+
+            box-shadow:0px 0px 15px #00BFFF;
+        }
+
+        /* ===== TITULOS ===== */
+
+        .titulo{
+
+            text-align:center;
+
+            margin-top:70px;
+
+            margin-bottom:50px;
+        }
+
+        .subtitulo{
+
+            display:inline-block;
+
+            color:#00BFFF;
+
+            font-size:42px;
+
+            letter-spacing:4px;
+
+            text-transform:uppercase;
+
+            border-bottom:4px solid #00BFFF;
+
+            padding-bottom:10px;
+
+            text-shadow:0px 0px 15px black;
+        }
+
+        /* ===== PRODUCTOS ===== */
+
+        .contenedor-productos{
+
+            width:90%;
+
+            margin:auto;
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(280px,1fr));
+
+            gap:40px;
+
+            padding-bottom:100px;
+        }
+
+        .producto{
+
+            background:rgba(255,255,255,0.08);
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            border-radius:25px;
+
+            overflow:hidden;
+
+            backdrop-filter:blur(10px);
+
+            transition:0.5s;
+
+            box-shadow:0px 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .producto:hover{
+
+            transform:
+            translateY(-12px)
+            scale(1.03);
+
+            box-shadow:0px 0px 25px #00BFFF;
+        }
+
+        .producto img{
+
+            width:100%;
+
+            height:350px;
+
+            object-fit:cover;
+
+            transition:0.5s;
+        }
+
+        .producto img:hover{
+
+            transform:scale(1.05);
+        }
+
+        .info-producto{
+
+            padding:25px;
+
+            text-align:center;
+        }
+
+        .info-producto h3{
+
+            font-size:28px;
+
+            margin-bottom:10px;
+        }
+
+        .precio{
+
+            color:#00BFFF;
+
+            font-size:24px;
+
+            font-weight:bold;
+
+            margin-bottom:15px;
+        }
+
+        .descripcion{
+
+            font-size:15px;
+
+            color:#ccc;
+
+            margin-bottom:20px;
+
+            line-height:1.5;
+        }
+
+        .boton-comprar{
+
+            display:inline-block;
+
+            text-decoration:none;
+
+            color:white;
+
+            background:
+            linear-gradient(45deg,#00BFFF,#0066ff);
+
+            padding:14px 25px;
+
+            border-radius:15px;
+
+            font-weight:bold;
+
+            transition:0.4s;
+        }
+
+        .boton-comprar:hover{
+
+            transform:scale(1.08);
+
+            box-shadow:0px 0px 15px #00BFFF;
+        }
+
+        /* ===== BENEFICIOS ===== */
+
+        .beneficios{
+
+            width:90%;
+
+            margin:auto;
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(250px,1fr));
+
+            gap:30px;
+
+            margin-bottom:100px;
+        }
+
+        .beneficio{
+
+            background:rgba(255,255,255,0.08);
+
+            padding:40px 25px;
+
+            text-align:center;
+
+            border-radius:20px;
+
+            backdrop-filter:blur(5px);
+
+            transition:0.4s;
+        }
+
+        .beneficio:hover{
+
+            transform:translateY(-8px);
+
+            box-shadow:0px 0px 20px #00BFFF;
+        }
+
+        .beneficio i{
+
+            font-size:50px;
+
+            color:#00BFFF;
+
+            margin-bottom:20px;
+        }
+
+        .beneficio h3{
+
+            margin-bottom:15px;
+
+            font-size:24px;
+        }
+
+        /* ===== FOOTER ===== */
+
+        footer{
+
+            background:#0d0d0d;
+
+            padding:50px 20px;
+
+            text-align:center;
+        }
+
+        footer h2{
+
+            font-family:'Pacifico', cursive;
+
+            font-size:40px;
+
+            margin-bottom:15px;
+        }
+
+        .redes{
+
+            margin-top:20px;
+        }
+
+        .redes a{
+
+            color:white;
+
+            font-size:28px;
+
+            margin:0 15px;
+
+            transition:0.4s;
+        }
+
+        .redes a:hover{
+
+            color:#00BFFF;
+        }
+
+        /* ===== RESPONSIVE ===== */
+
+        @media(max-width:768px){
+
+            .banner{
+                height:40vh;
+            }
+
+            .contenido-banner h1{
+                font-size:45px;
+            }
+
+            .contenido-banner p{
+                font-size:14px;
+                letter-spacing:2px;
+            }
+
+            nav ul{
+
+                flex-direction:column;
+
+                height:auto;
+
+                padding:20px;
+            }
+
+            .subtitulo{
+                font-size:30px;
+            }
+
+            .producto img{
+                height:300px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ===== BARRA SUPERIOR ===== -->
+
+<div class="top-bar">
+
+    ENVÍOS GRATIS EN PEDIDOS MAYORES A S/.250
+
+</div>
+
+<!-- ===== BANNER ===== -->
+
+<div class="banner">
+
+    <video autoplay muted loop playsinline preload="auto">
+
+        <source src="rap.mp4" type="video/mp4">
+
+    </video>
+
+    <div class="contenido-banner">
+
+        <h1>Urban Style</h1>
+
+        <p>STREETWEAR • HYPE • FASHION</p>
+
+        <a href="#productos" class="btn-banner">
+
+            VER COLECCIÓN
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- ===== HEADER ===== -->
+
+<header>
+
+    <div id="logo">
+
+        <img src="urban.png" width="130" alt="Logo Urban">
+
+        <h1>Urban Style</h1>
+
+    </div>
+
+    <nav>
+
+        <ul>
+
+            <li><a href="#">Inicio</a></li>
+
+            <li><a href="#">Ropa</a></li>
+
+            <li><a href="#">Marcas</a></li>
+
+            <li><a href="#">Ofertas</a></li>
+
+            <li><a href="#">Contacto</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<!-- ===== TITULO ===== -->
+
+<div class="titulo" id="productos">
+
+    <h2 class="subtitulo">
+
+        Top Ventas
+
+    </h2>
+
+</div>
+
+<!-- ===== PRODUCTOS ===== -->
+
+<div class="contenedor-productos">
+
+    <!-- PRODUCTO 1 -->
+
+    <div class="producto">
+
+        <img src="casaca azul.jfif">
+
+        <div class="info-producto">
+
+            <h3>Chaqueta Clan</h3>
+
+            <div class="precio">S/.189</div>
+
+            <p class="descripcion">
+
+                Diseño urbano premium con estilo streetwear moderno.
+
+            </p>
+
+            <a class="boton-comprar"
+            href="https://areazero.biz/products/chaqueta-clan-negra-respect-the-clan-windbreaker">
+
+                Comprar
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- PRODUCTO 2 -->
+
+    <div class="producto">
+
+        <img src="buzo azul.webp">
+
+        <div class="info-producto">
+
+            <h3>Pantalón Clan</h3>
+
+            <div class="precio">S/.149</div>
+
+            <p class="descripcion">
+
+                Fit oversized con acabado urbano exclusivo.
+
+            </p>
+
+            <a class="boton-comprar"
+            href="https://areazero.biz/products/pantalon-negro-respect-the-clan?variant=50616122147162">
+
+                Comprar
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- PRODUCTO 3 -->
+
+    <div class="producto">
+
+        <img src="casaca amarilla.webp">
+
+        <div class="info-producto">
+
+            <h3>Chaqueta Boca</h3>
+
+            <div class="precio">S/.199</div>
+
+            <p class="descripcion">
+
+                Inspiración trap y moda urbana internacional.
+
+            </p>
+
+            <a class="boton-comprar"
+            href="https://areazero.biz/products/chaqueta-clan-negra-boca-represent-windbreaker?variant=50616111038810">
+
+                Comprar
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- PRODUCTO 4 -->
+
+    <div class="producto">
+
+        <img src="buzo amarillo.jpg">
+
+        <div class="info-producto">
+
+            <h3>Pantalón Boca</h3>
+
+            <div class="precio">S/.159</div>
+
+            <p class="descripcion">
+
+                Streetwear cómodo con estilo moderno y elegante.
+
+            </p>
+
+            <a class="boton-comprar"
+            href="https://areazero.biz/products/pantalon-clan-negro-boca-represent?variant=50616113529178">
+
+                Comprar
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- PRODUCTO 5 -->
+
+    <div class="producto">
+
+        <img src="polo.jfif">
+
+        <div class="info-producto">
+
+            <h3>Polo Urbano</h3>
+
+            <div class="precio">S/.89</div>
+
+            <p class="descripcion">
+
+                Minimalismo urbano para outfits modernos.
+
+            </p>
+
+            <a class="boton-comprar"
+            href="https://areazero.biz/products/camiseta-clan-negra-ol-dirty-bastard">
+
+                Comprar
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- PRODUCTO 6 -->
+
+    <div class="producto">
+
+        <img src="cancerbero.jfif">
+
+        <div class="info-producto">
+
+            <h3>Canserbero Tee</h3>
+
+            <div class="precio">S/.99</div>
+
+            <p class="descripcion">
+
+                Diseño inspirado en cultura rap underground.
+
+            </p>
+
+            <a class="boton-comprar"
+            href="https://areazero.biz/products/camiseta-clan-negra-canserbero-tee">
+
+                Comprar
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===== BENEFICIOS ===== -->
+
+<div class="beneficios">
+
+    <div class="beneficio">
+
+        <i class="fa-solid fa-truck"></i>
+
+        <h3>Envíos Rápidos</h3>
+
+        <p>
+
+            Recibe tus prendas en tiempo récord.
+
+        </p>
+
+    </div>
+
+    <div class="beneficio">
+
+        <i class="fa-solid fa-shield"></i>
+
+        <h3>Compra Segura</h3>
+
+        <p>
+
+            Protección total en tus pedidos online.
+
+        </p>
+
+    </div>
+
+    <div class="beneficio">
+
+        <i class="fa-solid fa-star"></i>
+
+        <h3>Calidad Premium</h3>
+
+        <p>
+
+            Materiales urbanos de alta calidad.
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+
+<footer>
+
+    <h2>Urban Style</h2>
+
+    <p>
+
+        Streetwear Store © 2026
+
+    </p>
+
+    <div class="redes">
+
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+
+        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+
+    </div>
+
+</footer>
+
+</body>
+
+</html>
